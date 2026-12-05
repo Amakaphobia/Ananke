@@ -1,0 +1,68 @@
+
+% git, worktree
+
+; Open navi from inside the repository. New paths can be absolute or relative
+; to your current directory. Enter paths as plain text, including any spaces.
+; In a picker, Enter chooses a suggestion and Tab uses what you typed.
+
+# List worktrees with their paths, branches, and lock or prune reasons
+git worktree list --verbose
+
+# Add a worktree on a new branch from HEAD, a branch, a tag, or a commit
+git worktree add -b <new_branch> -- <new_path> <start_point>
+
+# Add a worktree for an existing local branch
+git worktree add -- <new_path> <free_branch>
+
+# Add a worktree on a new local branch that tracks a remote branch
+git worktree add --track -b <new_branch> -- <new_path> <remote_branch>
+
+# Add a detached worktree to inspect or test a revision
+git worktree add --detach -- <new_path> <start_point>
+
+# Switch to a worktree directory in the current shell (use the navi shell widget)
+cd -- <worktree_path>
+
+# Check a worktree before removal, including untracked and ignored files
+git -C <worktree_path> status --short --branch --ignored
+
+# Move or rename a linked worktree directory
+git worktree move -- <linked_path> <new_path>
+
+# Remove a clean linked worktree and keep its branch
+git worktree remove -- <linked_path>
+
+# Delete a local branch after worktree removal, with Git's merge check
+git branch -d -- <free_branch>
+
+# Lock a linked worktree before taking its drive offline
+git worktree lock --reason <lock_reason> -- <linked_path>
+
+# Unlock a linked worktree
+git worktree unlock -- <linked_path>
+
+# Preview stale worktree registrations that Git would prune
+git worktree prune --dry-run --verbose
+
+# Prune stale worktree registrations (reconnect removable drives first)
+git worktree prune --verbose
+
+# Repair a manually moved linked worktree using its new path
+git worktree repair -- <new_path>
+
+; The worktree pickers read complete NUL-delimited Git records. The first
+; record describes the main worktree. Skip bare repos and paths with a newline
+; because the interactive picker shows one candidate per line.
+$ worktree_path: git worktree list --porcelain -z | awk 'BEGIN { RS="\0" } /^worktree / { path=substr($0, 10) } /^HEAD / && path !~ /\n/ { print path }' --- --prevent-extra --map 'IFS= read -r value; printf "%q" "$value"'
+$ linked_path: git worktree list --porcelain -z | awk 'BEGIN { RS="\0" } /^worktree / { count++; path=substr($0, 10) } /^HEAD / && count > 1 && path !~ /\n/ { print path }' --- --prevent-extra --fzf-overrides '--no-select-1' --map 'IFS= read -r value; printf "%q" "$value"'
+
+; Offer only branches without a checkout. Omit symbolic remote refs such as
+; origin/HEAD from the tracking picker.
+$ free_branch: git for-each-ref --format='%(if)%(worktreepath)%(then)%(else)%(refname:lstrip=2)%(end)' refs/heads | sed '/^$/d' --- --prevent-extra --fzf-overrides '--no-select-1' --map 'IFS= read -r value; printf "%q" "$value"'
+$ remote_branch: git for-each-ref --format='%(if)%(symref)%(then)%(else)%(refname)%(end)' refs/remotes | sed '/^$/d' --- --prevent-extra --map 'IFS= read -r value; printf "%q" "$value"'
+$ start_point: printf '%s\n' HEAD; git for-each-ref --format='%(refname:short)' refs/heads refs/remotes refs/tags --- --header 'Choose a ref, or type a revision and press Tab' --map 'IFS= read -r value; printf "%q" "$value"'
+
+; Quote each typed value as one shell argument when navi inserts it.
+$ new_branch: : --- --header 'Type the new local branch name and press Tab' --map 'IFS= read -r value; printf "%q" "$value"'
+$ new_path: : --- --header 'Type a path such as ../ananke-review and press Tab' --map 'IFS= read -r value; printf "%q" "$value"'
+$ lock_reason: : --- --header 'Type a reason for the lock and press Tab' --map 'IFS= read -r value; printf "%q" "$value"'
