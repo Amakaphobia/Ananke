@@ -1,7 +1,6 @@
 {
   config,
   pkgs,
-  inputs,
   lib,
   paths,
   ...
@@ -18,13 +17,6 @@ let
   };
 
   colorCss = colorsLib.toGtkCss theme.roles;
-
-  # make sh available during build
-  waybarPackage =
-    inputs.waybar.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
-      (oldAttrs: {
-        nativeCheckInputs = (oldAttrs.nativeCheckInputs or [ ]) ++ [ pkgs.bash ];
-      });
 
   waybarConfig = pkgs.runCommand "waybar-config-${theme.name}" { } ''
     mkdir -p "$out"
@@ -47,7 +39,7 @@ in
     ];
     programs.waybar = {
       enable = true;
-      package = waybarPackage;
+      package = pkgs.waybar;
       # autostart:
       systemd.enable = true;
     };

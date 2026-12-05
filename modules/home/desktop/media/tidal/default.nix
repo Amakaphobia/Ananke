@@ -3,15 +3,14 @@
   inputs,
   lib,
   pkgs,
-  pkgsUnstable,
   ...
 }:
 let
   cfg = config.ananke.profiles.home.desktop.media.tidal;
 
-  sc3Plugins = pkgsUnstable.supercolliderPlugins.sc3-plugins;
+  sc3Plugins = pkgs.supercolliderPlugins.sc3-plugins;
 
-  tidal = pkgsUnstable.tidal-cycles-full;
+  tidal = pkgs.tidal-cycles-full;
   sampleDir = "${config.home.homeDirectory}/Music/tidal/samples/";
 
   synthCacheDir = "${config.home.homeDirectory}/.cache/tidal";

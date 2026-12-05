@@ -2,7 +2,6 @@
   description = "First Flake";
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-    nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
 
     # hardware config
     nixos-hardware = {
@@ -52,14 +51,9 @@
       url = "github:nix-community/NUR";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # temporarily pin this commit. It fixes waybar hyprland lua interaction
-    waybar = {
-      url = "github:Alexays/Waybar/05945748dccce28bf96d26d8f64a9e69a8dd49ba";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     # load betterfox
     betterfox = {
-      url = "github:yokoffing/Betterfox/152.0";
+      url = "github:yokoffing/Betterfox/154.0";
       flake = false;
     };
     # customizable spotify wrapper
@@ -84,7 +78,6 @@
       system = "x86_64-linux";
 
       legacy = nixpkgs.legacyPackages.${system};
-      pkgsUnstable = inputs.nixpkgs-unstable.legacyPackages.${system};
 
       paths = {
         root = ./.;
@@ -107,7 +100,6 @@
           inherit
             inputs
             paths
-            pkgsUnstable
             ;
         };
         modules = [
@@ -133,7 +125,6 @@
                 inherit
                   inputs
                   paths
-                  pkgsUnstable
                   ;
               };
               users.akio = import ./users/home/akio;

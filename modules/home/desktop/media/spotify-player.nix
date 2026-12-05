@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgsUnstable,
   ...
 }:
 let
@@ -21,7 +20,6 @@ in
   config = lib.mkIf cfg.enable {
     programs.spotify-player = {
       enable = true;
-      package = pkgsUnstable.spotify-player;
       settings = {
         theme = "Ananke";
       };
