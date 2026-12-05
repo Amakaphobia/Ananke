@@ -60,41 +60,12 @@
       device=/dev/nyx/root
 
       mkdir -p "$mountpoint"
-
-      # Mount Btrfs' top-level subvolume, not the current root subvolume.
       mount -t btrfs -o subvolid=5 "$device" "$mountpoint"
-
-      # Always try to unmount if something below fails.
       trap 'umount "$mountpoint"' EXIT
 
-      if [ -e "$mountpoint/root" ]; then
-        mkdir -p "$mountpoint/old_roots"
+      ${builtins.readFile ../../scripts/tools/rotate-root.sh}
 
-        timestamp="$(
-          date \
-            --date="@$(stat -c %Y "$mountpoint/root")" \
-            "+%Y-%m-%d_%H-%M-%S"
-        )"
-
-        mv \
-          "$mountpoint/root" \
-          "$mountpoint/old_roots/$timestamp"
-      fi
-
-      # Delete roots older than seven days.
-      cutoff="$(( $(date +%s) - 7 * 24 * 60 * 60 ))"
-
-      for old_root in "$mountpoint"/old_roots/*; do
-        [ -e "$old_root" ] || continue
-
-        modified="$(stat -c %Y "$old_root")"
-
-        if [ "$modified" -lt "$cutoff" ]; then
-          btrfs subvolume delete --recursive "$old_root"
-        fi
-      done
-
-      btrfs subvolume create "$mountpoint/root"
+      rotate_root "$mountpoint" "$(date +%s)"
     '';
   };
 }
