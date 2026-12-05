@@ -133,7 +133,6 @@ in
       extensions.packages = with pkgs.nur.repos.rycee.firefox-addons; [
         browserpass
         darkreader
-        hover-zoom-plus
         reddit-enhancement-suite
         ublock-origin
         vimium

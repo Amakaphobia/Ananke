@@ -8,8 +8,6 @@
 let
   cfg = config.ananke.profiles.home.desktop.media.tidal;
 
-  sc3Plugins = pkgs.supercolliderPlugins.sc3-plugins;
-
   tidal = pkgs.tidal-cycles-full;
   sampleDir = "${config.home.homeDirectory}/Music/tidal/samples/";
 
@@ -71,7 +69,6 @@ let
   sclangConfig = pkgs.writeText "tidal-sclang-conf.yaml" ''
     includePaths:
       - ${tidal.superdirt}/quark
-      - ${sc3Plugins}/share/SuperCollider/Extensions
     excludePaths: []
     postInlineWarnings: false
     excludeDefaultPaths: false
