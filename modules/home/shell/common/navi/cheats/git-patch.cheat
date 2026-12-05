@@ -1,0 +1,20 @@
+% git, patch, apply
+
+; Run from the repository root so Git checks every path in the patch.
+
+# Show which files a patch changes, creates, or deletes
+git apply --stat --summary -- <patch>
+
+# Check whether a patch applies without changing files
+git apply --check --verbose -- <patch>
+
+# Apply a patch without staging or committing
+git apply -- <patch>
+
+# Check whether a patch can be reversed without changing files
+git apply --reverse --check --verbose -- <patch>
+
+# Reverse a patch in the working tree
+git apply --reverse -- <patch>
+
+$ patch: find . "$HOME/Downloads" -maxdepth 1 -type f -name '*.patch' -print --- --prevent-extra --fzf-overrides '--no-select-1' --map 'IFS= read -r value; printf "%q" "$value"'
