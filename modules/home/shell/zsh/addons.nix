@@ -35,6 +35,19 @@ in
           }
 
           add-zsh-hook precmd _ananke_starship_export_command_info
+
+
+
+          autoload -Uz add-zle-hook-widget
+
+          _ananke_transient_prompt() {
+            local PROMPT=$'\n%F{green}%1~%f %B%F{magenta}-->%f%b '
+            local RPROMPT=""
+            zle .reset-prompt
+            zle -R
+          }
+
+          add-zle-hook-widget line-finish _ananke_transient_prompt
         ''
       );
       # zoxide
