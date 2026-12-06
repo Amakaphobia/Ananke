@@ -25,7 +25,12 @@
       base.enable = true;
       ssh.akio.enable = true;
     };
-    dev.enable = true;
+    dev = {
+      enable = true;
+      intellij = {
+        enable = true;
+      };
+    };
     desktop = {
       hypr.enable = true;
       media = {
