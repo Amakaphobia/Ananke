@@ -27,6 +27,11 @@ in
         autoload -Uz edit-command-line
         zle -N edit-command-line
         bindkey '^X^E' edit-command-line
+        fuck() {
+              local cmd
+              cmd=$(fc -ln -1) || return 1
+              eval "sudo $cmd"
+        }
       '';
     };
   };
