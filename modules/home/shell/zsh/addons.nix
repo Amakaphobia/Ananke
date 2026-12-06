@@ -12,6 +12,8 @@ in
   };
   config = lib.mkIf cfg.enable {
     programs = {
+      # direnv
+      direnv.enableZshIntegration = lib.mkDefault cfg.direnv.enable;
       # eza
       eza.enableZshIntegration = lib.mkDefault cfg.eza.enable;
       # FZF

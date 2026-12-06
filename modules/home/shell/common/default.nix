@@ -1,6 +1,7 @@
 { ... }:
 {
   imports = [
+    ./direnv.nix
     ./eza.nix
     ./fzf.nix
     ./navi

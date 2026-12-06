@@ -28,7 +28,6 @@ in
       killall
 
       nodejs
-      jdk
       python3
       gcc
       gnumake
