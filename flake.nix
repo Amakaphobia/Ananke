@@ -79,6 +79,12 @@
 
       legacy = nixpkgs.legacyPackages.${system};
 
+      # java jdk
+      jdk = legacy.zulu25.override {
+        enableJavaFX = true;
+        # withWebKit = true; # Uncomment if you need JavaFX WebView
+      };
+
       paths = {
         root = ./.;
         wallpaper = ./assets/wallpapers;
@@ -139,6 +145,33 @@
 
         pkgs = legacy;
         nixosConfiguration = self.nixosConfigurations.nyx;
+      };
+      packages.${system}.javafx-jdk = jdk;
+
+      devShells.${system}.java = legacy.mkShell {
+        packages = [
+          jdk
+          legacy.maven
+        ];
+        JAVA_HOME = jdk.home;
+        LD_LIBRARY_PATH = legacy.lib.makeLibraryPath (
+          with legacy;
+          [
+            # X11 and graphics
+            libx11
+            libxxf86vm
+            libxtst
+            libglvnd
+
+            # GTK and desktop integration
+            gtk3
+            glib
+            pango
+            at-spi2-core
+            cairo
+            gdk-pixbuf
+          ]
+        );
       };
 
       formatter.${system} = legacy.nixfmt-tree;

@@ -20,6 +20,7 @@ in
       # enable basic shell and nix tooling by default
       nix.enable = lib.mkDefault true;
       shell.enable = lib.mkDefault true;
+      intellij.enable = lib.mkDefault false;
     };
   };
 }
