@@ -14,10 +14,15 @@ in
         sr = "systemctl reboot";
         sd = "systemctl poweroff";
         hh = "systemctl hibernate";
+
         lg = "lazygit";
+        ta = "tmux-sessionizer";
+
         chelp = "cat ~/color-info.txt";
         ff = "clear && fastfetch";
-        ta = "tmux-sessionizer";
+
+        # todo: change when devshell has its own file
+        javad = "nix develop /home/akio/Projects/ananke/feature#java --command zsh";
       }
 
       #handle shell aliases for eza or no eza
