@@ -26,7 +26,7 @@ in
       enable = true;
 
       settings = {
-        add_newline = false;
+        add_newline = true;
         command_timeout = 500;
 
         format = ''

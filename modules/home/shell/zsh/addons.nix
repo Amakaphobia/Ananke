@@ -37,9 +37,7 @@ in
           }
 
           add-zsh-hook precmd _ananke_starship_export_command_info
-
-
-
+           
           autoload -Uz add-zle-hook-widget
 
           _ananke_transient_prompt() {
