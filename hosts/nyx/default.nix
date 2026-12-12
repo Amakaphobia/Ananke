@@ -42,12 +42,14 @@ in
           };
           health.enable = true;
           desktop.enable = true;
+          desktop.displayManager.ly.autoLoginUser = "akio";
 
         };
       };
     };
 
     boot.kernelPackages = pkgs.linuxPackages_latest;
+    services.displayManager.defaultSession = "hyprland";
 
     home-manager.users.akio.ananke.profiles.home.desktop.services.serviceCheck.enable =
       config.ananke.profiles.system.health.enable;
