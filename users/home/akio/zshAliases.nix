@@ -11,6 +11,7 @@ in
     programs = {
       eza.enableZshIntegration = false;
       zsh.shellAliases = {
+        "-" = "cd -";
         sr = "systemctl reboot";
         sd = "systemctl poweroff";
         hh = "systemctl hibernate";
