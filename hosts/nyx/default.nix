@@ -1,4 +1,9 @@
-{ config, paths, ... }:
+{
+  config,
+  pkgs,
+  paths,
+  ...
+}:
 let
   profsys = paths.profiles + "/system";
   profhard = paths.profiles + "/hardware";
@@ -24,7 +29,6 @@ in
 
   config = {
     ananke = {
-
       profiles = {
         hardware.laptop = {
           enable = true;
@@ -42,6 +46,8 @@ in
         };
       };
     };
+
+    boot.kernelPackages = pkgs.linuxPackages_latest;
 
     home-manager.users.akio.ananke.profiles.home.desktop.services.serviceCheck.enable =
       config.ananke.profiles.system.health.enable;
