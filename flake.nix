@@ -51,6 +51,11 @@
       url = "github:nix-community/NUR";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # my Assets
+    wallpapers = {
+      url = "github:Amakaphobia/anankeAssets";
+      flake = false;
+    };
     # load betterfox
     betterfox = {
       url = "github:yokoffing/Betterfox/154.0";
@@ -87,7 +92,7 @@
 
       paths = {
         root = ./.;
-        wallpaper = ./assets/wallpapers;
+        wallpaper = inputs.wallpapers.outPath;
         icons = ./assets/icons;
         profiles = ./profiles;
         modules = ./modules;

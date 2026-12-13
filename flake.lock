@@ -412,7 +412,8 @@
         "sops-nix": "sops-nix",
         "spicetify-nix": "spicetify-nix",
         "stylix": "stylix",
-        "vim-tidal": "vim-tidal"
+        "vim-tidal": "vim-tidal",
+        "wallpapers": "wallpapers"
       }
     },
     "sops-nix": {
@@ -614,6 +615,22 @@
       "original": {
         "owner": "tidalcycles",
         "repo": "vim-tidal",
+        "type": "github"
+      }
+    },
+    "wallpapers": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797153936,
+        "narHash": "sha256-TVKfVdxCKV1ieZyDAsWqXJyIvXa6D2skXsaZTg7cFRE=",
+        "owner": "Amakaphobia",
+        "repo": "anankeAssets",
+        "rev": "0f2fbd7e024f38cb7c2eeb34d0c790a63332a60d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Amakaphobia",
+        "repo": "anankeAssets",
         "type": "github"
       }
     }

@@ -1,6 +1,7 @@
-{ lib, ... }:
+{ config, lib, ... }:
 let
   inherit (lib) mkOption types;
+  images = config.ananke.profiles.home.theme.images;
 in
 {
   # create user options for wallpaper and lockscreen
@@ -21,4 +22,15 @@ in
       };
     };
   };
+
+  config.assertions = [
+    {
+      assertion = builtins.pathExists images.wallpaper;
+      message = "Wallpaper does not exist at ${images.wallpaper}";
+    }
+    {
+      assertion = builtins.pathExists images.lockscreen;
+      message = "Lockscreen image does not exist at ${images.lockscreen}";
+    }
+  ];
 }
