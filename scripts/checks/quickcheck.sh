@@ -63,22 +63,14 @@ run_check \
   bash "$script_directory/trackedfiles.sh"
 
 run_check \
-  "Formatting" \
-  nix --no-warn-dirty build ".#checks.${system}.formatting" \
-  --no-link \
-  --print-build-logs
-
-run_check \
-  "Statix" \
-  nix --no-warn-dirty build ".#checks.${system}.statix" \
-  --no-link \
-  --print-build-logs
-
-run_check \
-  "Deadnix" \
-  nix --no-warn-dirty build ".#checks.${system}.deadnix" \
-  --no-link \
-  --print-build-logs
+  "Formatting, Statix and Deadnix" \
+  nix --no-warn-dirty build \
+    ".#checks.${system}.formatting" \
+    ".#checks.${system}.statix" \
+    ".#checks.${system}.deadnix" \
+    --no-link \
+    --keep-going \
+    --print-build-logs
 
 # exit with code 1 when a check failed
 if [ $failed != 0 ]; then
