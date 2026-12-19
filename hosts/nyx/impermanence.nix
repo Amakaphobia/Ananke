@@ -17,6 +17,12 @@
       "/var/lib/power-profiles-daemon/"
       "/var/lib/systemd/coredump"
       "/etc/NetworkManager/system-connections"
+      {
+        directory = "/var/lib/sbctl";
+        user = "root";
+        group = "root";
+        mode = "0700";
+      }
     ];
 
     files = [

@@ -15,6 +15,7 @@ in
     ./disk-config.nix
     ./impermanence.nix
 
+    ./secureBoot.nix
     ./secrets.nix
 
     (profsys + "/core.nix")
