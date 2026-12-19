@@ -13,6 +13,7 @@
       "/var/log"
       "/var/lib/nixos"
       "/var/lib/bluetooth"
+      "/var/lib/fwupd"
       "/var/lib/power-profiles-daemon/"
       "/var/lib/systemd/coredump"
       "/etc/NetworkManager/system-connections"

@@ -30,9 +30,12 @@ in
   config = {
     ananke = {
       profiles = {
-        hardware.laptop = {
-          enable = true;
-          bluetooth.enable = true;
+        hardware = {
+          laptop = {
+            enable = true;
+            bluetooth.enable = true;
+          };
+          firmware.enable = true;
         };
         system = {
           core = {
@@ -40,7 +43,9 @@ in
             locale.ger.enable = true;
             networking.home.enable = true;
           };
-          health.enable = true;
+          health = {
+            enable = true;
+          };
           desktop.enable = true;
           desktop.displayManager.ly.autoLoginUser = "akio";
 
