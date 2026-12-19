@@ -1,0 +1,22 @@
+% nixos, compare, rebuild, kernel
+
+; For ./result, run navi where you just ran nixos-rebuild build.
+
+# Preview package changes from the active system to the new build
+nix store diff-closures /run/current-system ./result
+
+# Show package changes from the booted system to the active system
+nix store diff-closures /run/booted-system /run/current-system
+
+# Show the running kernel release and the booted and active kernel images
+```sh
+printf 'Running release: '
+uname -r
+printf 'Booted image:    '
+realpath -e /run/booted-system/kernel
+printf 'Active image:    '
+realpath -e /run/current-system/kernel
+```
+
+# Show the kernel image in the new build before switching
+realpath -e ./result/kernel

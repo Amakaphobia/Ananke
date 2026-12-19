@@ -1,0 +1,14 @@
+% nix, flake, update, lock
+
+; Run from the Ananke root. Updating an input can also change its dependencies.
+
+# Update one input in flake.lock only if the file matches HEAD
+git diff --exit-code HEAD -- flake.lock && nix flake update <input>
+
+# Review all lock file changes since HEAD
+git diff HEAD -- flake.lock
+
+# Preview what Nyx would build or fetch without allowing further lock changes
+nix build --dry-run --no-update-lock-file '.#nixosConfigurations.nyx.config.system.build.toplevel'
+
+$ input: printf '%s\n' betterfox disko home-manager impermanence nix-index-database nixos-hardware nixpkgs nixvim nur sops-nix spicetify-nix stylix vim-tidal wallpapers --- --prevent-extra

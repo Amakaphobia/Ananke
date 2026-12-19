@@ -1,0 +1,18 @@
+% git, branch, compare, review
+
+; Pick a base such as refs/remotes/origin/secBoot or refs/heads/featureBranch-26.11.
+; Remote refs reflect the last fetch. These comparisons exclude uncommitted changes.
+
+# Count commits unique to the base (left) and HEAD (right)
+git rev-list --left-right --count <base>...HEAD --
+
+# Graph unique commits with left arrows for the base and right arrows for HEAD
+git log --left-right --graph --oneline <base>...HEAD --
+
+# Summarize files changed on this branch since the common ancestor
+git diff --stat --merge-base <base> HEAD --
+
+# Review this branch's patch since the common ancestor
+git diff --merge-base <base> HEAD --
+
+$ base: git for-each-ref --format='%(refname)' refs/heads refs/remotes --- --prevent-extra --map 'IFS= read -r value; printf "%q" "$value"'

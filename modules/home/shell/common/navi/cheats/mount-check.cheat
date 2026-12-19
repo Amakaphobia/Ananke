@@ -1,0 +1,15 @@
+% storage, mount, findmnt, filesystem
+
+; Run on the host that owns the storage. Enter an existing path without quotes.
+; Compare SOURCE and UUID with the expected filesystem before writing.
+
+# Check whether this exact directory is a mount point
+mountpoint -- <directory>
+
+# Show which filesystem backs the directory, even if it is on the parent mount
+findmnt --output TARGET,SOURCE,FSTYPE,UUID --target <directory>
+
+# Show this exact mount and its nested mounts (no rows if it is not mounted)
+findmnt --output TARGET,SOURCE,FSTYPE,UUID --submounts --mountpoint <directory>
+
+$ directory: : --- --header 'Type an absolute directory path and press Tab' --map 'IFS= read -r value; printf "%q" "$value"'

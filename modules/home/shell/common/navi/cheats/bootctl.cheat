@@ -1,0 +1,15 @@
+% bootctl, systemd-boot, uefi, nixos
+
+; Nyx mounts the EFI system partition at /boot. Run these checks on the host.
+
+# Show the boot loader used at startup and the firmware's Secure Boot state
+sudo bootctl --no-pager status
+
+# Compare the selected boot entry with the default and look for rollback entries
+sudo bootctl --no-pager list
+
+# Check free space on the EFI partition (no row if /boot is not mounted)
+findmnt --mountpoint /boot --output TARGET,SOURCE,FSTYPE,SIZE,AVAIL,USE%
+
+# Show the kernel arguments used for this boot
+cat /proc/cmdline
