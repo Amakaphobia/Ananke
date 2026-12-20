@@ -24,8 +24,8 @@ in
           User = "git";
           HostName = "github.com";
 
-          # get key from secret store
-          IdentityFile = "/run/secrets/ssh/github-private";
+          # Keep GitHub access independent of the private flake input.
+          IdentityFile = "~/.ssh/github_nyx_ed25519";
           # do not try other known ssh keys
           IdentitiesOnly = true;
           # allow to remember key for 1 hour after first unlock

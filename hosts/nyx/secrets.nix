@@ -1,9 +1,9 @@
 { config, paths, ... }:
 {
   sops = {
-    defaultSopsFile = paths.root + "/secrets/nyx.yaml";
+    defaultSopsFile = paths.secrets + "/secrets/nyx.yaml";
 
-    age.keyFile = "/persist/var/lib/sops-nix/key.txt";
+    age.keyFile = "/persist/var/lib/sops-nix/key-pq.txt";
 
     secrets = {
       "users/akio/password" = {
@@ -15,12 +15,6 @@
       "wifi/home/ssid" = { };
 
       "wifi/home/password" = { };
-
-      "ssh/github-private" = {
-        owner = config.users.users.akio.name;
-        group = config.users.users.akio.group;
-        mode = "0400";
-      };
     };
 
     templates."networkmanager.env" = {

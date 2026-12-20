@@ -60,6 +60,10 @@
       url = "github:Amakaphobia/anankeAssets";
       flake = false;
     };
+    secrets = {
+      url = "git+ssh://git@github.com/Amakaphobia/anankeSecrets.git";
+      flake = false;
+    };
     # load betterfox
     betterfox = {
       url = "github:yokoffing/Betterfox/154.0";
@@ -97,6 +101,7 @@
       paths = {
         root = ./.;
         wallpaper = inputs.wallpapers.outPath;
+        secrets = inputs.secrets.outPath;
         icons = ./assets/icons;
         profiles = ./profiles;
         modules = ./modules;

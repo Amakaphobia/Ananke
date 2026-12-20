@@ -1,1 +1,6 @@
 /test/*
+
+# Secrets are maintained in anankeSecrets
+
+/.sops.yaml
+/secrets/

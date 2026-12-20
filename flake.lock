@@ -487,6 +487,7 @@
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",
         "nur": "nur",
+        "secrets": "secrets",
         "sops-nix": "sops-nix",
         "spicetify-nix": "spicetify-nix",
         "stylix": "stylix",
@@ -513,6 +514,22 @@
         "owner": "oxalica",
         "repo": "rust-overlay",
         "type": "github"
+      }
+    },
+    "secrets": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797760599,
+        "narHash": "sha256-1J+zEisIQnz/KpP4wjhjNfNp2Z+L0gXurWNttdRzyCc=",
+        "ref": "refs/heads/main",
+        "rev": "49d1c7a24602332c6af2c72631d978efb8ae9b1f",
+        "revCount": 4,
+        "type": "git",
+        "url": "ssh://git@github.com/Amakaphobia/anankeSecrets.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/Amakaphobia/anankeSecrets.git"
       }
     },
     "sops-nix": {
