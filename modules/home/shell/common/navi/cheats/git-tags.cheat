@@ -1,0 +1,26 @@
+% git, tags, milestone
+
+; The commit picker searches local history, including fetched remote branches.
+; Type a new name such as nyx-26.11-secureboot and press Tab.
+
+# Create an annotated tag at a chosen commit and write the message in your editor
+git tag --annotate -- <new_tag> <commit>
+
+# List local tags with the first line of each message, newest first
+git tag --list --sort=-creatordate -n1
+
+# Inspect the tag message and target commit without the patch
+git show --no-patch refs/tags/<tag> --
+
+# List commits reachable from HEAD but absent from the tag
+git log --oneline refs/tags/<tag>..HEAD --
+
+# Summarize file changes from the tag to HEAD
+git diff --stat refs/tags/<tag> HEAD --
+
+# Push only the selected tag to origin
+git push --no-follow-tags origin tag <tag>
+
+$ new_tag: : --- --header 'Type the new tag name and press Tab' --map 'IFS= read -r value; printf "%q" "$value"'
+$ commit: git log --all --format='%H %d %s' --- --column 1 --delimiter '\s+' --prevent-extra --fzf-overrides '--no-select-1'
+$ tag: git tag --list --sort=-creatordate --- --prevent-extra --fzf-overrides '--no-select-1' --map 'IFS= read -r value; printf "%q" "$value"'
