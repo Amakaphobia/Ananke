@@ -4,6 +4,7 @@
     sbctl
     openssl
     sbsigntool
+    efibootmgr
   ];
 
   # Disable Ananke's standard systemd-boot configuration.
