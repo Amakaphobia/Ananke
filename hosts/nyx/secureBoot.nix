@@ -15,8 +15,8 @@
       efi.canTouchEfiVariables = true;
       systemd-boot.enable = false;
 
-      # Allow sufficient time to select recovery generations.
-      timeout = 5;
+      # hide generation selection
+      timeout = 0;
     };
 
     lanzaboote = {

@@ -43,6 +43,7 @@ in
             enable = true;
             locale.ger.enable = true;
             networking.home.enable = true;
+            plymouth.enable = true;
           };
           health = {
             enable = true;

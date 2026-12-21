@@ -8,6 +8,7 @@
     ./networking.nix
     ./nix.nix
     ./sudo.nix
+    ./plymouth.nix
     ./printing.nix
   ];
 }
