@@ -22,6 +22,10 @@ in
       navi.enableZshIntegration = lib.mkDefault cfg.navi.enable;
       # starship
       starship.enableZshIntegration = lib.mkDefault cfg.starship.enable;
+
+      # stop television from overlapping with fzf
+      television.enableZshIntegration = lib.mkDefault (!config.programs.fzf.enable);
+
       # make zsh command duration and exit status available to starship
       zsh.initContent = lib.mkIf cfg.starship.enable (
         lib.mkAfter ''

@@ -132,6 +132,16 @@
           ./hosts/nyx
 
           home-manager.nixosModules.home-manager
+
+          # exposing my own options
+          (
+            { options, ... }:
+            {
+              # Home Manager has a separate option tree.
+              home-manager.extraSpecialArgs.anankeSystemOptions = options.ananke;
+            }
+          )
+
           {
             home-manager = {
               useGlobalPkgs = true;
@@ -155,6 +165,7 @@
           nur.modules.nixos.default
         ];
       };
+
       checks.${system} = import ./checks {
         inherit self paths;
 

@@ -9,9 +9,11 @@ let
         options = {
           package = mkOption {
             type = types.package;
+            description = "Package providing the default ${name} font.";
           };
           name = mkOption {
             type = types.str;
+            description = "Font family name to use for ${name}.";
           };
         };
       };

@@ -50,5 +50,7 @@ in
         touch "$out"
       '';
 
+  ananke-channel = import ./ananke-channel.nix { inherit pkgs; };
+
   nyx = nixosConfiguration.config.system.build.toplevel;
 }
